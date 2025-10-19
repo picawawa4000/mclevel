@@ -1,0 +1,9 @@
+# Binaries
+test
+*.dSYM
+
+# VSCode
+.vscode
+
+# MacOS
+.ds_store
