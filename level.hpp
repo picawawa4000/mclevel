@@ -525,6 +525,12 @@ struct Section {
         this->blocks.shrink_to_fit();
         this->biomes.shrink_to_fit();
     }
+    /// @brief Constructs a `Section` with the given blocks and biomes.
+    /// @param blocks The blocks to fill the section with.
+    /// @param biomes The biomes to fill the section with.
+    /// @note Blocks and biomes should be ordered in XYZ order.
+    /// If unsure, read the docs for `Section::index_block` or `Section::index_biome`.
+    Section(const PalettedContainer<BlockState>& blocks, const PalettedContainer<Biome>& biomes) : blocks(blocks), biomes(biomes) {}
 
     /// @brief Gets the block state at the given position.
     /// @param pos The position (does not need to be section-relative).
@@ -690,14 +696,14 @@ struct Chunk {
     }
 
     /// @brief Get a reference to the section at the given Y.
-    /// @param y The Y coordinate.
+    /// @param y The block Y coordinate.
     /// @return A reference to the section at the given Y coordinate.
     Section& get_section(int32_t y) {
-        return this->sections.at(y / 16);
+        return this->sections.at(y / 16 + 64);
     }
     /// @brief Same as `Chunk::get_section`, but returns a const reference instead.
     const Section& get_section_const(int32_t y) const {
-        return this->sections.at(y / 16);
+        return this->sections.at(y / 16 + 64);
     }
 
     /// @brief Copies from another chunk into this chunk.
