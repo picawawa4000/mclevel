@@ -28,6 +28,11 @@ template <typename T> struct PalettedContainer {
         this->size = size;
     }
 
+    /// @brief Directly initialises this `PalettedContainer`.
+    /// @param palette The palette.
+    /// @param data The data. Elements go from least- to most-significant and are not packed across entries.
+    PalettedContainer(const std::vector<T>& palette, const std::optional<std::vector<uint64_t>>& data) : palette(palette), data(data) {}
+
     /// @brief Fills this `PalettedContainer` with the elements.
     /// @param elements The elements to insert into the `PalettedContainer`.
     void fill(const std::vector<T>& elements) {
